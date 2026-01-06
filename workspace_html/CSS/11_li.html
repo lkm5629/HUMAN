@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ul>li</title>
+
+    <style>
+        /* 앞에 - 부분이 없어짐 */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        table{
+            border: 1px solid red;
+            /* 표의 공백 없이 딱 붙음 */
+            border-collapse: collapse;
+        }
+        /* tr은 안 쓰는 게 좋음! */
+        tr{
+            border: 1px solid red;
+            width: 1000px;
+        }
+        td {
+            width: 20px;
+            border: 1px solid rgb(10, 9, 9);
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <ul>
+        <li>1</li>
+        <li>2</li>
+        <li>3</li>
+    </ul>
+    <table>
+        <tr>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>2</td>
+            <td>3</td>
+        </tr>
+
+    </table>
+</body>
+</html>

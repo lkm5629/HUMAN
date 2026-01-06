@@ -1,0 +1,97 @@
+#div1{
+    border: 1px solid red;
+
+}
+.block {
+    border: 1px solid red;
+    width: 100px;
+    /* div 전체를 가운데로(웹 페이지 만들때 매우 중요) */
+    /* height: 50px; */
+    margin: 10px auto;
+    
+
+}
+    /* 너비, 높이를 줄 수 없음 */
+.inline {
+            border: 1px solid red;
+            width: 200px;
+            height: 100px;
+    /* 상하는 줄 수 없지만 좌우는 줄 수 있음
+     */
+            margin: 30px 50px;
+    /* 상하는 줄 수 없지만 좌우는 줄 수 있음 */
+    /* padding은 border를 밀어서 디자인에 영향이 감 */
+            padding: 30px 50px;
+    /* block으로 바꾸는 것 가능(반대도 가능) */
+            /* display: block; */
+
+            background-color: green;
+        }
+        /* 점선 */
+        .parent {
+            border: 1px dotted rgb(34, 0, 255);
+            /* width: 400px; */
+            
+            text-align: center;
+            
+
+
+        }
+        /* inline으로 변경 하면 아래 div가 위로 올라옴
+        inline은 글자 취급이라고 보면 됨 */
+        .parent > div {
+            border: 1px solid red;
+            display: inline-block;
+            /* 부모는 400인데 자식이 300이라 자리 부족으로 아래로 다시 내려감 */
+            /* 부모 쪽 너비를 없애면 div가 화면 비율에 맞춰 올라가고 내려감 */
+            width: 300px;
+            /* width: 100px; */
+            height: 50px;
+
+            margin: auto;
+            padding: 50px;
+        }
+        .paren2 {
+            border: 1px dotted rgb(34, 0, 255);
+            /* width: 400px; */
+            
+            /* text-align: center; */
+            font-size: 0;
+            
+
+
+        }
+        /* inline으로 변경 하면 아래 div가 위로 올라옴
+        inline은 글자 취급이라고 보면 됨 */
+        .paren2 > div {
+            border: 1px solid red;
+            display: inline-block;
+            /* 부모는 400인데 자식이 300이라 자리 부족으로 아래로 다시 내려감 */
+            /* 부모 쪽 너비를 없애면 div가 화면 비율에 맞춰 올라가고 내려감 */
+            width: 300px;
+            /* width: 100px; */
+            height: 50px;
+
+            margin: auto;
+            padding: 50px;
+            /* margin으로 안 올라왔던 공간이 맞춰짐 */
+            vertical-align: top;
+            font-size: 16px;
+
+        }
+        /* 숨겨질 div라는 글자가 숨겨짐 */
+        .hide {
+            display: none;
+        }
+        
+        .table .td {
+            border: 1px solid rebeccapurple;
+            /* 테이블 속 글자 가운데 맞춤 */
+            display: table-cell;
+            height: 100px;
+            /* 테이블 속 글자 가운데 맞춤, 이것까지 써도 됨(선택) */
+            vertical-align: middle;
+
+
+        }
+       

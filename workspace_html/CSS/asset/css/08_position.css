@@ -1,0 +1,116 @@
+/* parent만 적용 */
+body {
+    height: 200vh;
+}
+
+.parent {
+    margin-bottom: 30px;
+}
+/* parent 안에 있는 div들 적용 */
+.parent div {
+    /* 가로로 나열 */
+    display: inline-block;
+    height: 50px;
+    width: 50px;
+    border: 1px solid lightgray;
+    text-align: center;
+    color: white;
+    background: red;
+}
+.parent .relative {
+    /* 원래 위치를 기준으로 위 쪽을 20px 내려라
+       relative(상대적으로), 한 세트!(top, left, (right와 botton은 잘 안 쓰임) 골라서 쓰기)
+       
+       원래 내가 가지고 있던 공간이 유지됨*/
+    position: relative;
+    top: -20px;
+    left: 10px;
+
+}
+/* 부모 중에 relative등 static이 아닌 것(없으면 boby) 기준으로 이동 */
+.parent .absolute {
+    /* 부모 중에 relative(없으면 body) 기준으로 이동
+    원래 내 공간은 없어짐
+    
+    반면에 이건 내 공간이 사라지고 이동함*/
+
+    position: absolute;
+    top: 30px;
+    left: 350px;
+
+}
+
+.parent .abs-botton {
+    bottom: 0;
+    position: absolute;
+    right: 0;
+}
+.rel {
+    position: relative;
+}
+.parent2 {
+    border: 1px solid red;
+    width: 100px;
+    background-color: green;
+    color: white;
+}
+.child2 {
+    background-color: blue;
+
+}
+.abs {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
+}
+.fixed {
+    width: 60px;
+    border: 1px solid red;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    /* 브라우저를 움직여도 자리 고정 됨(어느 자리에서든) */
+    position: fixed;
+
+    right: 10px;
+    bottom: 20px;
+}
+/* 틀 고정이랑 같은 개념 */
+.sticky {
+    position: sticky;
+    top: 20px;
+}
+.z1 {
+    background-color: hotpink;
+
+    top: 5px;
+    left:20px;
+    height: 50px;
+
+    z-index: 2;
+}
+.z2 {
+    background-color: yellow;
+
+    top: -10px;
+    left:-10px;
+    height: 50px;
+    /* margin 영역에는 못 씀 */
+    z-index: 1;
+}
+.z3 {
+    background-color: blue;
+
+    top: -75px;
+    left:50px;
+    height: 50px;
+
+    z-index: 99;
+}
+/* 마우스 올린 곳이 맨위로 */
+.rel:hover {
+    z-index: 999;
+    box-shadow: 00 10px 10px lightgray;
+
+}

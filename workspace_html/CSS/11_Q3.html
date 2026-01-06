@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3</title>
+
+    <style>
+        #back1 {
+            border: 1px solid red;
+       
+        }
+        div .img1 {
+            width: 600px;
+            border: 1px solid red;
+            position: relative;
+            top: 300px;
+            left: 80px
+
+        }
+        div .img2 {
+            width: 300px;
+            border: 1px solid red;
+            position: relative;
+           left: 730px;
+           bottom: 460px;
+
+        }
+        div .img3 {
+            position: relative;
+            border: 1px solid red;
+            top: 350px;
+            left: 400px;
+            
+        }
+        .p1 {
+            font-size: 50px;
+            border: 1px solid red;
+            width: 600px;
+            height: 500px;
+            text-align: left;
+            background-color: rgb(79, 76, 76);
+            color: white; 
+            padding:40px;
+            position: relative;
+            left: 730px;
+            bottom: 470px;
+        }
+        .back2 {
+            background-color: bisque;
+            z-index: -1;
+            width: 400px;
+            height: 1000px;
+            position: relative;
+            /* 가운데 둬야 하니 절반 빼기 ~px */
+            margin-left: calc(50vw - 200px);
+            bottom: 1500px;
+            
+        }
+        .span1 {
+            font-size: 30px;
+        }
+        [href="#"] {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="back1">
+        
+        <div>
+            
+        <img class="img1" src="/min/images/11-Q3.PNG">
+        </div>
+        <div>
+            <img class="img3" src="/min/images/11-Q3-2.PNG">
+        </div>
+        
+        <div>
+        <img class="img2" src="/min/images/11-Q3-1.PNG">
+        </div>
+        <div>
+            <p class="p1">
+                We believe a community of diversity and acceptance starts in a safe and inclusive place of worship.
+                <br>
+                <!-- p는 구역을 차지 해서 이렇게 div안에 특정 글씨를 쓸땐 span으로 씀 -->
+                <span class="span1">Imges from 
+                    <a href="#">Freepick</a></span>
+            </p>
+            
+        </div>
+        <div class="back2">
+
+        </div>
+    </div>
+    
+</body>
+</html>

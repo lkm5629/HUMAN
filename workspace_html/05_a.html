@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="top">맨 위</h1>
+    
+    <a href="#down">맨 아래로</a><br>
+
+
+    <a href="http://naver.com">네이버</a> <!--내 창을 네이버 자체로 바꿔주는--> 
+    <br>
+    <a href="http://google.com" target="_blank">구글</a> <!--새 창에 열림(컨+클릭도 같은 기능)-->
+    <br>
+    <a>
+        <img src="https://image-comic.pstatic.net/webtoon/783053/thumbnail/thumbnail_IMAG21_1135578a-87ec-48ba-b2c5-c7b93b21f91c.jpg">
+    </a>
+    <br>
+    <a href="01_hello.html" target="_blank">01_hello 파일</a>
+    <br>
+        <!-- 상대 주소:
+        내 위치를 기준으로 삼는 주소 - 현재 주소의 가장 마지막 / 이후의 주소를  ex)옆집의 기준, https://comic.naver.com/ 여기 부분> index <
+        절대 주소:
+        누가 봐도(어느 위치에 있더라도) 위치를 알 수 있는 것, 같은 폴더가 아닌 -->
+        <a href="datail.html" target="_blank">디테일 페이지</a> <!--같은 파일이 아니므로-->
+        <a href="상대주소/datail.html" target="_blank">디테일 페이지</a> <!--속해 있는 파일 / 했으므로 뜸-->
+        <!--절대주소 추가
+            (1) 프로토콜로 시작(http://, https://(프로그램 번호-포트 443) 등)
+            (2) // 로 시작 위랑 같은 것(내 상태에서 시작)
+            (3) ★ / 로 시작 - 나누기  / 이후의 것을 모두 바꾸는 것
+                3-1. ip:port/ <<< 여기를 뜻한다 ★
+        -->
+        <br>
+        <a href="/상대주소/main.html">절대주소 접근 방식, / 이므로</a>
+
+        <a href="tel:010-3917-6460">전화걸기</a> <!--모바일에서 실행시 전화 하겠냐고 뜸 넘어감-->
+
+        <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+        <strong id="down">맨 밑에</strong><br> <!--id 태그가 겹치므로 strong안에 넣어야 함-->
+        <a href="#top">맨 위로</a>
+        
+
+</body>
+</html>

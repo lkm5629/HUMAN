@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>float 실습</title>
+    <link rel="stylesheet" href="./asset/css/09_float.css">
+    <style>
+
+    </style>
+</head>
+<body>
+    <article>
+        <img src="./asset/css/Q5-3.jpg">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt inventore voluptas magnam esse aut saepe tenetur totam asperiores odio explicabo! Magnam est doloribus rem quibusdam numquam inventore voluptatibus nihil eveniet!
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt inventore voluptas magnam esse aut saepe tenetur totam asperiores odio explicabo! Magnam est doloribus rem quibusdam numquam inventore voluptatibus nihil eveniet!
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt inventore voluptas magnam esse aut saepe tenetur totam asperiores odio explicabo! Magnam est doloribus rem quibusdam numquam inventore voluptatibus nihil eveniet!
+
+    </article>
+    <!-- inline블록 특성을 가짐 -->
+    <!-- div.box*4 -->
+    <div class="box left">1</div>
+    <div class="box left">2</div>
+    <div class="box right">3</div>
+    <div class="box right">4</div>
+
+    <div style="clear: both;"></div>
+    <div>다른 내용의 시작</div>
+<hr>
+    <div class="clearFix">
+        <div class="box right">div1</div>
+        <div class="box left">div2</div>
+        <!-- 이렇게 작성해도 괜찮지만 both 자체가 css 태그라 css에 적어둠 -->
+        <!-- <div style="clear: both;"></div> -->
+    </div>
+    <!-- <div class="div3">div3</div> -->
+
+    <div>
+        <div class="div3">
+            div3
+        </div>
+        <div class="box left">왼쪽 메뉴</div>
+        <div class="logo">로고</div>
+        <div class="box right">로그아웃</div>
+    </div>
+</body>
+</html>

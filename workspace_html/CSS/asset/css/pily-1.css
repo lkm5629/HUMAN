@@ -1,0 +1,435 @@
+/* 기본 리셋 */
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+        .menu {
+            display: inline-block;
+        }
+        .submenu {
+            margin-top: 25px;
+
+            display: none;
+            /* border: 1px solid blue; */
+            background-color: #fff;
+        }
+        .menu:hover + .submenu{
+            display: block;
+            /* 틀고정의 경우 top 써줘야 함 */
+            position: sticky;
+            top: 0;
+
+            
+        }
+        ul {
+            list-style: none;
+        }
+        /* header */
+        header {
+            width: 100%;
+            height: 100px;
+            background: #ede7e72a;
+        }
+        /* pilly 로고, menu, cart, user 영역 부분 */
+        .top {
+            background-size: 44px 26px;
+            height: 26px;
+            
+            /* border: 1px solid red; */
+            
+        }
+        .menu {
+            position: absolute;
+            left: calc(100% - 98%);
+            
+            /* border: 1px solid red; */
+        }
+        .logo {
+            width: 44px;
+            height: 26px;
+            
+            position: absolute;
+            left: calc(50% - 20px);
+            /* border: 1px solid red; */
+        }
+
+        .cart {
+            position: absolute;
+            right: calc(100% - 94%);
+           
+            /* border: 1px solid red; */
+        }
+        .user {
+            position: absolute;
+            right: calc(100% - 98%);
+
+            /* border: 1px solid red; */
+        }
+
+        /* 10,000개의 리얼 후기 평점 4.9.. */
+        .div1 {
+            /* margin: 20px; */
+            /* border: 1px solid red; */
+            font-size: 100%;
+            padding: 0 15px;
+            height: 70px;
+            
+            justify-content: center;
+            text-align: center;
+    
+            display: fixed;
+            background-color: #f8a7a9;
+            line-height: 1.2;
+            width: auto;
+            position: sticky;
+            top: 0;
+        }
+        
+        /* 10,000개의 리얼 후기 평점 4.9.. 영역*/
+
+        .p1 {
+            color: #282c2f;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 140%;
+
+            /* border: 1px solid red; */
+        }
+       
+        /* 바탕사진 부분 */
+        #back1 {
+            background-image: url(http://127.0.0.1:5500/min/images/pilly_cover.PNG);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100%;
+            width: 100%;
+
+            /* border: 1px solid red; */
+         }
+        #div2 {
+            margin-top: 80px;
+            font-size: 32px;
+            text-align: center;
+            color: #FFFFFF;
+            line-height: 40px;
+            font-weight: 400;
+
+            /* border: 1px solid red; */
+           
+        }
+
+        /* AI 영양제 추천 받기 button */
+        .button1 {
+            border: none;
+            border-radius: 100px;
+            box-shadow: 2px 4px 8px 0 rgba(40, 44, 47, .3);
+            background-color: #282c2f;
+            padding: 16px 48px;
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 22px;
+
+            /* border: 1px solid red; */
+        }
+        .button1:hover {
+            cursor: pointer;
+        }
+        /* 1,095,..명이 이미 시작했어요.. 영역 부분 */
+        .count {
+            margin-top: 30px;
+            font-size: 14px;
+            text-align: center;
+            /* border: 1px solid red; */
+
+        }
+        
+        /* 모든 제품 보기 영역 부분 */
+        .asdf1 {
+            color: white;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            /* border: 1px solid red; */
+            height: 100px;
+
+        }
+        /* 모든 제품 보기 텍스트 부분 */
+        [href=asdf] {
+            padding: 4px 4px 2px 4px;
+            border-bottom: 1px solid #fff;
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 20px;
+
+            /* border: 1px solid red; */
+        }
+        /* 1,095,..명이 이미 시작했어요.. 텍스트 부분 */
+        .count1 {
+            background-color: #ffc2b7;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 22px;
+            padding: 3px 16px;
+            color: #282c2f;
+
+            /* border: 1px solid red; */
+        }
+        /* 성공적인 영양제 습관 많은 분들이.. */
+        .p2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 32px;
+        }
+        /* 95%..부분 */
+        div .h333 {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 56px;
+            padding: 56px 0 72px;
+
+            background-color: #ffd5cd;
+            /* border: 1px solid red; */
+        }
+        div .h33 {
+            width: 240px;
+            text-align: center;
+        
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            
+        }
+        h3 {
+            font-size: 40px;
+            font-weight: 300;
+            line-height: 46px;
+        }
+        h3  em {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+        }
+        h3 span {
+            display: block;
+            margin-top: 4px;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 18px;
+
+            
+        }
+        h3 p {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 22px;
+        }
+        /* 100%..부분 */
+        .h22 {
+            text-align: center;
+
+        }
+        .h22-1 {
+            /* border: 1px solid red; */
+            height: 100%;
+            width: 100%;
+            justify-content: center;
+            
+            
+
+        }
+        .h22 ul {
+            /* border: 1px solid red; */
+            display: flex;
+            justify-content: center;
+           
+        }
+        .h22 ul li {
+            margin: 20px;
+            width: 240px;
+            background-color: white;
+            border-radius: 16px;
+        }
+        .h22 ul li .img0 {
+            max-width: 100%;
+            height: 240px;
+            width: 240px;
+
+        }
+        
+        .h22 ul li h3 {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 24px;
+            color: #282c2f;
+        }
+        /* 이렇게 진솔한 후기 부분 */
+        .h22 ul li .p0 {
+            font-size: 14px;
+            line-height: 22px;
+            margin-top: 16px;
+            color: #3a3e43;
+        }
+        .h22 ul li span {
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 24px;
+            /* border: 1px solid red; */
+        }
+        .h22 ul li strong {
+            margin-top: 4px;
+            font-size: 13px;
+            /* border: 1px solid red; */
+            justify-content: center;
+            display: flex;
+            color: #3a3e43;
+            
+        }
+        
+        div .wrapper {
+            background-color: #ffe1db;
+            height: 100%;
+
+            padding: 50px;
+        }
+        div .wrapper1 {
+            background-image: url(https://img.pilly.kr/store/mainhome/manufacturing_202312_bg.jpg);
+            background-size: cover;
+            padding: 56px 0 88px;
+            background-repeat: no-repeat;
+            height: 100%;
+           
+        }
+
+        .wrapper1 ul li .img0 {
+            max-width: 100%;
+            height: auto;
+            width: 240px;
+
+        }
+        .wrapper1 h2 {
+            text-align: center;
+            margin:50px;
+            
+        }
+        .wrapper1 ul {
+            /* border: 1px solid red; */
+            display: flex;
+            justify-content: center;
+           
+        }
+        .wrapper1 ul li {
+            margin: 20px;
+            width: 240px;
+        }
+        .h2-2 {
+            text-align: center;
+            margin:50px;
+            font-size: 16px;
+            line-height: 22px;
+            
+            /* border: 1px solid red; */
+        }
+        .h22-1 {
+            
+            text-align: center;
+            
+            display: flex;
+        
+            justify-content: space-evenly;
+
+            /* border: 1px solid red; */
+        }
+        div .wrapper2 {
+            background-color: #ffe1db;
+           
+        }
+        .h22 .img00 {
+            height: 135px;
+            max-width: 140px;
+            
+
+        }
+       
+        .wrapper3 {
+            background-image: url(https://img.pilly.kr/store/mainhome/rating_202312_bg.jpg);
+            background-size: cover;
+            padding: 56px 0 88px;
+            background-repeat: no-repeat;
+            height: 100%;
+            background: linear-gradient();;
+        }
+        .h22 ul li .img0-1 {
+            max-width: 100%;
+            height: 240px;
+            width: 240px;
+            transition: all 0.7s;
+
+        }
+        .h22 ul li .img0-1:hover {
+            max-width: 100%;
+            height: 250px;
+            width: 350px;
+            border-radius: 16px;
+            background-color: #FFFFFF;
+        }
+        /* 10,000+후기로..부분 */
+        div .wrapper4 {
+            background-image: url(https://img.pilly.kr/store/mainhome/satisfaction_20240206_bg_02@2x.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: 42% 82%;
+            padding-top: 10px;
+            
+            padding-bottom: 200px;
+            /* border: 1px solid red; */
+        }
+        footer {
+           background-color: #3a3e43;
+        }
+        footer .wrapper0 {
+            box-sizing: border-box;
+            padding: 56px 55px 72px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* 내일의 나를 만드는...부분 */
+        .wrapper0 .em1 {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 22px;
+            color: #fff;
+        }
+        .wrapper0 span {
+            color:#fa8e00;
+        }
+        .content h3, ul {
+            color: #fff;
+            font-size: 12px;
+            
+
+        }
+        .content div h3 {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 22px;
+           
+        }
+        
+        
+
+

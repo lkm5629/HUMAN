@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        text : <input type="text"><br> <!--type의 기본값은 text-->
+        text : <input type="text"><br>
+        text(value) : <input type="text" value="초기값"><br><!--출력 페이지 최초 초기값 작성 가능-->
+        text(placeholder) : <input type="text" placeholder="초기값"><br><!--출력 페이지 초기값 작성 가능, 지워도 다시 남아있음, value랑 혼합 사용 가능-->
+        text(readonly) : <input type="text" value="초기값" readonly="readonly"><br><!--출력 페이지 초기값 수정 불가능-->
+        text(disabled) : <input type="text" value="초기값" disabled="disabled"><br><!--출력 페이지 초기값 수정 불가능, 클릭X-->
+        
+
+        password : <input type="password"><br> <!--글자가 가려짐, text로 바꾸면 비밀번호가 보임-->
+        <hr>
+        <textarea rows="10" cols="100">미리
+            보여줄 글
+        </textarea><!--여러줄 쓸 수 있음, 엔터 인식+공백 인식--><!--초기 상태에서 10줄/100글자까지 보여주는 크기-->
+
+        데이터 리스트 연습 : <input type="text" list="what"><br>
+        <datalist id="what"> <!--input의 리스트랑 연결한다는 뜻-->
+
+                <option value="산"></option>
+                <option value="바다"></option>
+                <option value="도시"></option>
+        </datalist><br>
+        <!--버튼 만들기-->
+        input button : <input type="button" value="로그인"> 
+        button : <button type="button">버튼 태그</button>
+        <br>
+        sumit : <input type="submit" value="전송"><br>
+        sumit(value 없음) : <input type="submit"><br><!--제출이 기본값-->
+        button : <button type="submit">버튼</button>
+        <br>
+        reset : <input type="reset" value="기본글씨는 초기화">
+
+        <button type="button">
+            <img src="강아지.jpg" alt="강아지 사진">
+        </button>
+        <hr>
+        <!--체크 박스 만들기-->
+        cheakbox : 
+        <input type="checkbox" value="1">샷추가
+        <input type="checkbox" value="2" checked="cheaked">휘핑추가
+        <input type="checkbox" value="3" disabled="disabled">펄추가<!--체크 불가-->
+        <input type="checkbox" value="4">시럽추가
+
+        <br>
+        <!--라디오 만들기(단 하나만 선택 할 때)-->
+        raido : 
+        <input type="radio" name="china" value="1" checked="checked">짜장면
+        <input type="radio" name="china" value="2">짬뽕
+        <input type="radio" name="china" value="1">탕수육
+        <br>
+        <input type="radio" name="gender" value="1">여자
+        <input type="radio" name="gender" value="2">남자
+        <!--name 값이 같은 라이오끼리 동작 즉, 음식 메뉴에서 하나 성별에서 하나-->
+        <br>
+        <!--콤보 박스 만들기-->
+        select : 
+       <select name="음식">
+            <option value="1" selected="selected">짜장면</option>
+            <option value="2">마라탕</option>
+            <option value="3">떡볶이</option>
+
+        </select><br> 
+     select 사이즈: 
+       <select name="음식" size="3">
+            <option value="1" selected="selected">짜장면</option>
+            <option value="2">마라탕</option>
+            <option value="3">떡볶이</option>
+
+        </select><br>
+
+    select : 
+       <select name="음식" size="3" multiple> <!--multiple 다중 선택 가능-->
+            <option value="1" selected="selected">짜장면</option>
+            <option value="2">마라탕</option>
+            <option value="3">떡볶이</option>
+
+        </select><br>
+    laber 1 :
+        <label >
+            <input type="checkbox">펄추가 
+        </label><!--클릭 영역 한글까지 확장시 사용, 자주 쓰이는 코드-->
+    
+    <label for="per1"> <!--laber태그 밖에 input 한 경우 연결 시 사용-->
+        펄추가
+    </label>
+    <input type="checkbox" id="per1">
+    <br>
+    color : 
+    <input type="color"><br>
+    <!--날짜 선택 가능-->
+DATE : 
+    <input type="date" value="2025-12-19"><!--날짜 초기값 지정--><br>
+    <input type="time"><br>
+    <input type="number"><!--숫자만 써짐--><br>
+    range : 
+    <input 
+        type="range" 
+        min="10" 
+        max="100" 
+        step="10"><!--최소 10~100까지 한 스텝 당 10씩-->
+    <br>
+    <!--legend태그: 폼 요소의 그룹핑-->
+        fieldset : 
+        <fieldset>
+            <legend>제목</legend>
+            내용
+        </fieldset>
+
+    </form>
+    <!-- form 속성
+    method : get, post
+    method 기본값은 get
+
+    action : 전송할 주소
+    action 기본값은 현재 내 주소 -->
+    <form method="get">
+        <input type="text" name="get 연습"><br><!--검색창-->
+        <input type="text" name="stacy"><br><!--검색창-->
+        <input type="submit" value="get 연습">
+        <!-- 이렇게 get에서 sumit하면 링크 뒤에 붙음 
+         http://127.0.0.1:5500/07_form.html?get+%EC%97%B0%EC%8A%B5
+         =1234 -->
+         <!--예) naver.com 네이버 검색 창에서 1234 검색하고 주소 보면 변경 되어 있음-->
+    
+        </form>
+        <!--네이버 검색 창으로 넘어가는 코드-->
+        <form method="get" action="https://search.naver.com/search.naver">
+            <input type="text" name="query"><br>
+            <input type="submit" value="네이버 검색">
+            
+        </form>
+        <!--위와 같이 구글도-->
+         <form method="get" action="https://www.google.com">
+            <input type="text" name="query"><br>
+            <input type="submit" value="구글 검색">    
+        </form>
+        <!--post 눈에 안 보임-->
+    <form method="post">
+        <input type="text" name="abcd"><br><!--검색창-->
+        <input type="text" name="stacy"><br><!--검색창-->
+        <input type="submit" value="post 연습">
+    </form>
+
+ 
+
+
+
+
+</body>
+</html>

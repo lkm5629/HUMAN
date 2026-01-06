@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>overflow+visibility</title>
+    <style>
+        .v {
+            /* display: none; */
+            /* 위와(사라짐) 차이 가려지고 그 부분 공간은 남아있음 */
+            visibility: hidden;
+
+        }
+        .op {
+            /* 투명도 */
+            opacity: 0.5;
+            opacity: 1;
+            opacity: 0;
+        }
+        .op:hover {
+            /* 투명도 */
+            opacity: 0.5;
+
+        }
+        .box {
+            border: 1px solid red;
+            height: 110px;
+            width: 100px;
+            margin: 10px;
+        }
+        .of-hidden{
+            overflow: hidden;
+        }
+        .of-scroll {
+            overflow: scroll;
+        }
+        .of-auto {
+            overflow: auto;
+        }
+        .parent div {
+            border: 1px solid red;
+            display: inline-block;
+            width: 100px;
+            margin: 5px;
+            
+        }
+        .parent {
+            border: 1px solid rgb(34, 0, 255);
+            /* display: inline-block; */
+            width: 100px;
+            margin: 5px;
+            white-space: nowrap;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <div>윗줄</div>
+    <div class="v">중간줄</div>
+    <div>아랫줄</div>
+    <hr>
+    
+    <div>윗줄</div>
+    <div class="op">중간줄</div>
+    <div>아랫줄</div>
+    <hr>
+    <div class="box of-hidden">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat, aliquam doloribus. Consequuntur enim, cum totam facilis rem beatae voluptatem veritatis atque earum soluta distinctio repudiandae commodi ipsa numquam molestias omnis.
+    </div>
+    <div class="box of-scroll">
+        Lorem 
+    </div>
+    <div class="box of-auto">
+        Lorem 
+    </div>
+    <div class="parent">
+        <div>항목1</div>
+        <div>항목2</div>
+        <div>항목3</div>
+        <div>항복4</div>
+        <div>항목5</div>
+    </div>
+</body>
+</html>

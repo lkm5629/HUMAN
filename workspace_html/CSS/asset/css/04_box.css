@@ -1,0 +1,132 @@
+div.first {
+    border: 1px solid red;
+    width: 150px;
+    height: 200px;
+
+}
+div.second {
+    /* border: 1px solid red; */
+    width: 150px;
+    height: 200px;
+    /* margin 영역 범위 설정 */
+    /* margin: 40px; */
+
+    /* 위/좌/우/아래만 ~px만큼 밤위 설정 */
+    margin-top: 50px;
+    margin-right: 40px;
+    margin-left: 20px;
+    margin-bottom: 30px;
+
+    /* margin 축약형
+    4개 일 때 top, right, botton, left 순서 반 시계방향 */
+    margin: 50px 40px 30px 20px;
+    /* 3개 일 때 top, 좌우(동시), botton */
+    margin: 50px 30px 20px;
+        /*2개 일때 위아래(동시), 좌우(동시) */
+    margin: 50px, 30px;
+    /* 1개 일때 위아래좌우(동시)  */
+    margin: 30px;
+
+    /* 패딩 영역 */
+    padding-top: 20px;
+    padding-right: 15px;
+    padding-bottom: 10px;
+    padding-left: 5px;
+    /* 패딩 영역의 1개 일때 위아래좌우(동시)  */
+    padding: 30px;
+
+    /* 선의 두께 */
+    border-top-width: 3px;
+    /* 점선 */
+    border-top-style: dotted;
+    /* 선의 색상 */
+    border-top-color: blue;
+    /* 오른쪽 긴 점선 */
+    border-right: 2px dashed;
+    /* 실선 */
+    border: 1px solid red;
+    /* 선 둥글게 */
+    border-radius: 10px;
+
+}
+.profile img {
+    /* 이미지만 테두리를 설정 후 선을 둥글게 한 것 */
+    border: 1px solid black;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+}
+.chat-right {
+    border: 1px solid black;
+    background-color: yellow;
+
+    width: 100px;
+    /* 글자 안 쪽 공간 확보(즉, 패딩 공간) */
+    padding: 5px;
+
+    margin: 10px;
+
+    text-align: center;
+    /* 시계 방향으로 px를 주면 채팅 말풍선 스타일 가능! */
+    border-radius: 10px 0px 10px 10px;
+}
+.width {
+    border: 1px solid rebeccapurple;
+    width: 70%;
+    /* 최소 축소 너비(화면을 줄여도) */
+    min-width: 500px;
+    /* 최대 확대 너비(화면을 줄여도) */
+    max-width: 600px;
+}
+/* div 가운데 정렬, 네이버 축소 해보면 알 수 있음 */
+#auto {
+    border: 1px solid rebeccapurple;
+
+    width: 100px;
+    /* 위아래(0), 좌우(auto) */
+    margin: 0 auto;
+}
+/* 마진 중첩
+새로 방향으로 붙어 있을 때 또는 부모와 첫 번째 자식 간의
+마진이 더해지지 않고 큰 값 하나만 적용되는 현상
+
+해법
+border, padding 등 적용
+부모에 overflow: hiden 주기*/
+#div1, #div2, #div3 {
+    border: 1px solid red;
+}
+#div2, #div3 {
+    margin: 30px;
+}
+#div3 {
+    margin: 50px;
+}
+#div1 {
+    margin: 30px; 
+    /*중첩 해결*/
+    /* padding: 1px; */
+}
+#div2 {
+    /* 중첩 해결 */
+    /* margin-top: -1px; */
+}
+body {
+    margin: 0px;
+}
+.box {
+    width: 300px;
+    height: 300px;
+
+    border: 10px solid rebeccapurple;
+    margin: 50px;
+}
+.box-sizing {
+    padding: 50px;
+    box-sizing: border-box;
+    
+
+    border: 10px solid rebeccapurple;
+}

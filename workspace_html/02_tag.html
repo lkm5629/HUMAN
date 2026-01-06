@@ -5,10 +5,44 @@
 <html>
     <!-- head 태그는 페이지의 정보가 있다 -->
     <head>
-        <title>최민수</title>
+        <title>alt+시프트+위/아래 -> 코드 복사</title> <!--웹 페이지의 이름-->
     </head>
     <!-- body 태그 안에는 보여줄 내용을 적는다 -->
     <body>
-        아무거나
+        <!--제목1, 제목2,..., h6까지만 지원(h7은 기본 폰트)
+        h1이 없는데 h2나 h3가 있는 경우는 표준에 어긋남-->
+        <h1 title="타이틀">h1 heeading tag</h1> <!--툴팁, 속성은 화면에 직접 안 보임-->
+        <h2>h2 해딩 태그</h2>
+        <h3>h3 해딩 태그</h3>
+        <h4>h4 해딩 태그</h4>
+        <h5>h5 해딩 태그</h5>
+        <h6>h6 해딩 태그</h6>
+        <h7>h7 해딩 태그</h7>
+        <p>단락1</p>
+        <p>단락2<br> <!--다음줄로 넘겨주는 태그-->
+            다음줄
+        </p>
+        <hr><!--줄긋기-->
+        0123<abc>한글 <!--가운데 abc 인식 안되는 이유, 태그로 인식하기 때문--><br>
+        &lt; &gt; &copy; &amp;<!-- < > © &자체로 출력하는 코드--><br>
+        1   2&nbsp;&nbsp;&nbsp;3 <!--실무에서 잘 안 쓰는 코드-->
+        <pre>
+            2<br>
+            3
+            4
+        </pre> <!--적은 문구 그대로 출력하기-->
+        <hr><!--줄긋기-->
+        <strong>글씨를 진하게-강조</strong><br>
+        <em>기울어진 글씨-강조</em>
+        <del>취소선</del><br>
+        <hr>
+        <img 
+            src="https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTExMTNfMjMx%2FMDAxNzYyOTk0ODc1Mjc0.maYV_viPzcE7SnVJ2nFe5Z870UGbXpQImdCsLxCdJ74g.HnXZlUEp4c-KV8rawj7WEOtkNpKtpz2PlZWkx07Rptsg.PNG%2Fimage.png&type=a340"
+            alt="인절미"> <!--이미지가 안 나왔을때만 뜸: 대체 문자-->
+        <img 
+            src="강아지.jpg" 
+            alt="인절미">
+            
     </body>
+
 </html>

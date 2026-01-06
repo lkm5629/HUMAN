@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(주)웅비기계</title>
+    <style>
+        #top1{
+            display: inline-block;
+            font-size: 25px;
+        }
+        .menu {
+            /* border: 1px solid red; */
+            display: inline-block;
+            font-size: 30px;
+            background-color: rgba(4, 4, 4, 0.294);
+            width: 100%;
+        }
+        /* 바로 밑의 형제 잡는 코드  .menu + div */
+        .submenu{
+            border: 1px solid blue;
+            /* 안 보이게 */
+            display: none;
+            /* 다시 보이게 */
+            /* display: block; */
+            
+            font-size: 20px;
+            
+        }
+        .menu:hover + .submenu{
+            background-color: rgba(221, 210, 210, 0.469);
+            display: block;
+            /* 틀고정의 경우 top 써줘야 함 */
+            position: sticky;
+            top: 0;
+        }
+        .ul1{
+            display: inline-block;
+
+        }
+        .p1{
+            border: 1px solid red;
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+        .c1 {
+            border: 1px solid red;
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top: calc(200px/2 - (100px/2));
+            left: 50px;
+        }
+        :hover {
+            --munu-color: rgba(225, 0, 0, 0.214);
+
+        }
+        .p1{
+            background-color: var(--munu-color);
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <!-- 방법 1(메뉴의 영역) -->
+    
+    <div class="menu">
+        <div id="top1">
+            <h1>(주)웅비기계</h1>
+         </div>
+        회사소개 사업분야 채용정보 공지사항
+        
+    </div>
+    <!-- 세부 메뉴 -->
+    <div class="submenu">
+        <ul class="ul1">
+            <li>
+                CEO 인사말
+            </li>
+            <li>
+                회사전경
+            </li>
+            <li>
+                연혁
+            </li>
+            <li>
+                주요 납품실적
+            </li>
+            <li>
+                조직도
+            </li>
+            <li>
+                오시는 길
+            </li>
+           
+        </ul>
+        <ul class="ul1">
+            <li>
+                메뉴1-2
+            </li>
+            <li>
+                메뉴2-2
+            </li>
+            <li>
+                메뉴3-2
+            </li>
+            <li>
+                메뉴4-2
+            </li>
+           
+        </ul>
+        <ul class="ul1">
+            <li>
+                메뉴1-2
+            </li>
+            <li>
+                메뉴2-2
+            </li>
+            <li>
+                메뉴3-2
+            </li>
+            <li>
+                메뉴4-2
+            </li>
+           
+        </ul>
+        <ul class="ul1">
+            <li>
+                메뉴1-2
+            </li>
+            <li>
+                메뉴2-2
+            </li>
+            <li>
+                메뉴3-2
+            </li>
+            <li>
+                메뉴4-2
+            </li>
+           
+        </ul>
+        
+        
+    </div>
+
+        <div class="p1">
+            부모박스
+            <div class="c1">
+                자식박스
+            </div>
+        </div>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+</body>
+</html>

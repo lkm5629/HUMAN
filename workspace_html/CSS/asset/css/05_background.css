@@ -1,0 +1,50 @@
+#back1 {
+    background-color: #ffaabb;
+
+
+}
+
+#back2 {
+    border: 1px solid red;
+    /* 2개 이상 사용 가능, 앞(위쪽 표시)/뒤(아래쪽 표시) */
+    height: 250px;
+    background-repeat: no-repeat;
+    /* repeat-x(x축으로 반복) repeat-y(y축으로 반복) no-repeat(반복 금지) */
+    background-size: 100px 250px;
+    background-size: contain;
+    background-position: center;
+}
+.profile {
+    border: 1px solid black;
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoluQ1405G1jhtEq3OHVv7ZFnWyp8xQZyJrg&s);
+    width: 200px;
+    height: 200px;
+    border-radius: 100%;
+    /* 사진 꽉 채우기 */
+    background-size: cover;
+    /* 사진 픽셀 반복x */
+    background-repeat: no-repeat;
+    /* 사진 가운데에 오게 하기 */
+    background-position: center;
+
+
+}
+#back3 {
+    height: 80vh;
+    /* background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoluQ1405G1jhtEq3OHVv7ZFnWyp8xQZyJrg&); */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    
+    /* 스크롤 생성 */
+    overflow: scroll;
+    /* 스크롤 내렸을때 사진이 배경으로 고정되어 내려감 */
+    background-attachment: fixed;
+}
+#back3 p {
+    height: 50vh;
+}
+#back4 {
+    height: 100px;
+    background: #ffaabb url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoluQ1405G1jhtEq3OHVv7ZFnWyp8xQZyJrg&) no-repeat center;
+}
