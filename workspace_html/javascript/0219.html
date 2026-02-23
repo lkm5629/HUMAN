@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>리얼 스타일 남자 옷입히기</title>
+<style>
+body{
+    margin:0;
+    background:#f4f6f8;
+    font-family:Arial;
+    text-align:center;
+}
+
+h1{ margin-top:20px; }
+
+.game{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.character{
+    position:relative;
+    width:260px;
+    height:540px;
+}
+
+/* ===== 얼굴 ===== */
+.head{
+    position:absolute;
+    width:160px;
+    height:170px;
+    background:radial-gradient(circle at 50% 30%, #ffe5c4 60%, #e6b98d 100%);
+    border-radius:50%;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:1;
+}
+
+/* 머리카락 (가운데 가르마) */
+.hair{
+    position:absolute;
+    width:170px;
+    height:100px;
+    background:#111;
+    border-radius:80px 80px 40px 40px;
+    top:-10px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+}
+
+.hair::after{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:80px;
+    background:#111;
+    left:50%;
+    transform:translateX(-50%);
+    top:10px;
+}
+
+/* 눈 (웃는 눈) */
+.eye{
+    position:absolute;
+    width:30px;
+    height:15px;
+    border-bottom:4px solid #222;
+    border-radius:50%;
+    top:70px;
+}
+.eye.left{ left:85px; }
+.eye.right{ right:85px; }
+
+/* 입 */
+.mouth{
+    position:absolute;
+    width:60px;
+    height:25px;
+    border-bottom:4px solid #a66;
+    border-radius:0 0 50px 50px;
+    top:105px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ===== 몸 (통통 체형) ===== */
+.body{
+    position:absolute;
+    width:200px;
+    height:230px;
+    background:#111;
+    top:160px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:40px;
+}
+
+/* 팔 */
+.arm{
+    position:absolute;
+    width:45px;
+    height:190px;
+    background:#111;
+    top:180px;
+    border-radius:25px;
+}
+.arm.left{ left:10px; }
+.arm.right{ right:10px; }
+
+/* 손 */
+.hand{
+    position:absolute;
+    width:50px;
+    height:50px;
+    background:#ffe5c4;
+    border-radius:50%;
+    top:350px;
+}
+.hand.left{ left:5px; }
+.hand.right{ right:5px; }
+
+/* 다리 */
+.leg{
+    position:absolute;
+    width:70px;
+    height:200px;
+    background:#333;
+    top:360px;
+    border-radius:30px;
+}
+.leg.left{ left:60px; }
+.leg.right{ right:60px; }
+
+/* 신발 */
+.shoes{
+    position:absolute;
+    width:90px;
+    height:35px;
+    background:#000;
+    top:520px;
+    border-radius:20px;
+}
+.shoes.left{ left:40px; }
+.shoes.right{ right:40px; }
+
+/* ===== 옷 커스터마이징 레이어 ===== */
+.clothes{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* 상의 색 변경 */
+.top1{ background:#111; }
+.top2{ background:#4CAF50; }
+.top3{ background:#2196F3; }
+
+.top1,.top2,.top3{
+    width:200px;
+    height:230px;
+    top:160px;
+    border-radius:40px;
+}
+
+/* 하의 */
+.bottom1{ background:#333; }
+.bottom2{ background:#795548; }
+.bottom3{ background:#9e9e9e; }
+
+.bottom1,.bottom2,.bottom3{
+    width:150px;
+    height:200px;
+    top:360px;
+    border-radius:30px;
+}
+
+/* ===== 버튼 ===== */
+.controls{ margin-top:20px; }
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{ background:#444; }
+</style>
+</head>
+<body>
+
+<h1>🔥 리얼 스타일 남자 옷입히기 🔥</h1>
+
+<div class="game">
+    <div class="character">
+
+        <div class="head"></div>
+        <div class="hair"></div>
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+
+        <div id="top" class="clothes top1"></div>
+
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+
+        <div class="hand left"></div>
+        <div class="hand right"></div>
+
+        <div id="bottom" class="clothes bottom1"></div>
+
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+
+        <div class="shoes left"></div>
+        <div class="shoes right"></div>
+
+    </div>
+</div>
+
+<div class="controls">
+    <button onclick="changeTop()">상의 변경</button>
+    <button onclick="changeBottom()">하의 변경</button>
+    <button onclick="randomOutfit()">🎲 랜덤</button>
+</div>
+
+<script>
+const tops=["top1","top2","top3"];
+const bottoms=["bottom1","bottom2","bottom3"];
+
+let ti=0, bi=0;
+
+function changeTop(){
+    ti=(ti+1)%tops.length;
+    document.getElementById("top").className="clothes "+tops[ti];
+}
+
+function changeBottom(){
+    bi=(bi+1)%bottoms.length;
+    document.getElementById("bottom").className="clothes "+bottoms[bi];
+}
+
+function randomOutfit(){
+    ti=Math.floor(Math.random()*tops.length);
+    bi=Math.floor(Math.random()*bottoms.length);
+
+    document.getElementById("top").className="clothes "+tops[ti];
+    document.getElementById("bottom").className="clothes "+bottoms[bi];
+}
+</script>
+
+</body>
+</html>

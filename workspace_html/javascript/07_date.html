@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const now = new Date();
+        console.log(now)
+        //년
+        const y = now.getFullYear()
+        console.log(y)
+
+        const M = now.getMonth()
+        console.log('월',M+1)//월 0~11로 나옴 +1 해줘야 함
+
+        //일
+        const d = now.getDate()
+        console.log(d)
+
+        //요일
+        const w = now.getDay()
+        console.log(w)
+
+        //시
+        const h = now.getHours()
+        console.log(h)
+
+        const m = now.getMinutes()
+        console.log(m)
+
+        const s = now.getSeconds()
+        console.log(s)
+
+        const iso = now.toISOString()
+        console.log(iso)
+        const arr = iso.split('T')
+        console.log(arr)
+        console.log(arr[0])
+
+        const timestamp = now.getTime()
+        console.log(timestamp)
+
+        let before = new Date().getTime()
+        for(let i=0; i<1000; i++){
+            console.log(1)
+        }
+        let after = new Date().getTime()
+        console.log(after-before)
+
+        let time = new Date('2026-03-27')
+        console.log(time.toISOString())
+
+        let now2 = new Date()
+        console.log(now2.getHours())
+        now2.setHours(now2.getHours()+3)
+        console.log(now2.getHours())
+        console.log(now2.getHours()+9)
+        console.log(now2.toISOString())
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

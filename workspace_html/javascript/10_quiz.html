@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <script>
+        //문제1
+        //어떤 이메일이라도 id를 출력하기
+        //kmj1128@naver.com이 있다고 하면 
+        //앞의 'kmj1128'만 뽑기
+
+        const email = 'kmj1128@naver.com';
+
+        // split 사용 → '@' 기준으로 문자열을 나눔
+        // [0] : '@' 앞 부분 (아이디)
+        let id = email.split('@')[0];
+        console.log(id);
+
+        // substring + indexOf 사용 → '@' 위치 찾은 후 앞 부분 잘라냄
+        // indexOf('@') : '@'의 위치 반환
+        // substring(0, 위치) : 0부터 '@' 전까지 잘라냄
+        id = email.substring(0, email.indexOf('@'));
+        console.log(id);
+
+        //문제2
+        //보안상 이메일의 앞 두자리를 제외하고 *처리
+        //'kmj1128@naver.com' >> 'km*****@naver.com'
+
+        // const mail = email.replace('j1128','******') //다른 이메일일 경우 쓰일 수 없음
+        // console.log(mail)
+        
+        //@ 앞에 '*'처리
+        //substring
+        //시작 index 끝 index
+        function maskemail(email){
+
+        // @ 기준으로 아이디와 도메인 분리
+        const part2 = email.split('@')
+
+        const id = part2[0];       // @ 앞부분 (아이디)
+        const ddomain = part2[1];  // @ 뒷부분 (도메인)
+
+        // 아이디 길이가 2 이하이면 그대로 반환
+        if(id.length <= 2){
+            return email;
+        }else {
+
+            // 앞 두 글자 유지 출력
+            const front = id.substring(0, 2);
+
+            // 뒤는 *로 채우기
+            const star = '*'.repeat(id.length - 2);
+
+            // 마스킹된 아이디 + @ + 도메인 합치기
+            return front + star + '@' + ddomain;
+        }
+    }
+
+    // 테스트
+    console.log(maskemail(email));
+
+
+        //문제3
+        //인터넷 주소 중에서 2차 도메인 출력
+        //2차 도메인이란? web.comic.nver.com 인 경우 naver 출력
+
+        const domain = 'job.comic.nver.com'
+        const arr = domain.split('.')
+        const domain_2 = arr[arr.length - 2]//이 부분이 빠져있었음
+        //배열에서 뒤에서 두 번째 값 꺼내기
+        console.log(domain_2)
+
+        //indexof
+        //동일한 글씨가 있는지 확인
+        //있으면 첫글자의 index 반환
+        //없으면 -1 반환
+        //.com 앞에만 뽑으면 될 듯
+        // const domain = 'job.comic.nver.com'
+        // const domain_2 = domain.split('.')//.으로 구역 자르기
+        // const domain_3 = domain_2.indexOf('com')//동일한 글자 있는 경우 첫글자 인덱스 반환하기
+        
+        // console.log(domain_3)//출력 결과 2(com 앞에 인덱스)
+
+        // 문제4
+        // 네이버 검색 url의 query string에서 검색어 출력
+        let q4 = 'https://search.naver.com/search.naver?where=nexearch&sm=top_hty&fbm=0&ie=utf8&query=1234&ackey=po4zpvmy'
+        // query= 뒤 부분 자르기
+        let a4_1 = q4.split('query=')[1]//1234&ackey=po4zpvmy
+        // & 앞까지만 자르기
+        let a4 = a4_1.split('&')[0]//1234&ackey=po4zpvmy의 &앞까지 1234
+        console.log(a4)
+
+
+        // 문제5
+        // "2026-02-05 09:14:38"
+        // 월, 분을 출력하시오
+        const time = "2026-02-05 09:14:38"
+        const time_M = time.substring(5,7)//특정 글자 뽑기
+        const time_m = time.substring(14,16)
+        console.log(time_M,'월 '+time_m,'분')
+
+        let t = "2026-02-05 09:14:38"//split 버전
+        let t_s = t.split('-')[1]
+        let t_s1 = t.split(':')[1]
+        console.log(t_s,t_s1)
+
+        // 문제6
+        // "   abc  "
+        // 공백의 개수는?
+        const text = "   abc  "
+        const text_l = text.length//전체 문자열 길이 구하기
+        const text_t = text.trim().length
+        console.log(text_l-text_t)//공백의 개수
+        
+    </script>
+</body>
+</html>

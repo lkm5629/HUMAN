@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <input type="text" id="id" value="abcd"><br>
+    <input type="password" id="pw"><br>
+    <input type="date" id="date"><br>
+
+    <input type="radio" name="ai" value="1" checked>chat GPT<br>
+    <input type="radio" name="ai" value="2">gemini<br>
+    <input type="radio" name="ai" value="3">perplexity<br>
+    <input type="radio" name="ai" value="4">claude<br>
+
+    <input type="checkbox" class="res" value="a">중국집
+    <input type="checkbox" class="res" value="b">한식
+    <input type="checkbox" class="res" value="c">일식<br>
+
+    <select id="select">
+        <option value="1">html</option>
+        <option value="2">css</option>
+        <option value="3" selected>java</option>
+        <option value="4">db</option>
+        <option value="5">javascript</option>
+    </select>
+    <br>
+    <select id="select2">
+        <option value="h">html</option>
+        <option value="c">css</option>
+        <option value="j">java</option>
+        <option value="d">db</option>
+        <option value="js">javascript</option>
+    </select>
+        <textarea id="textarea">초기값</textarea>
+
+        <div id="view"></div>
+    <script>
+        const text = document.querySelector('#id')
+        console.log(text.value)
+        text.value = 1234
+
+
+        // setTimeout(function(){
+        //     text.value = 12345//input에 있는 값을 바꾸는 것
+        // },1000*3)
+        setTimeout(function(){
+            console.log(text.value)//콘솔은 원래 값 그대로
+            text.value = 12345//input 값은 12345로 바꾸고
+
+            const pw = document.querySelector('#pw')
+            console.log(pw.value)
+
+            const date = document.querySelector('#date')
+            // console.log(date.value)
+            const today = new Date()
+            const y = today.getFullYear()
+
+            let m = today.getMonth()+1
+            if(m<10){
+                m = '0'+m
+            }
+
+            let d = today.getDate()
+            d = ('0'+d).slice(-2)
+            console.log(y+'-'+m+'-'+d )
+            date.value = y+'-'+m+'-'+d
+            
+            const radio = document.querySelector('[name=ai]:checked')//속성을 잡아올때
+            console.log(radio.value)
+
+            //document.querySelector는 배열이 아니므로 
+            //document.querySelectorAll 써줌으로서 배열로 가져옴
+            const radios = document.querySelectorAll('[name=ai]')
+            radios[1].checked = true
+
+            let checkbox = document.querySelectorAll('.res:checked')
+
+            for(let i = 0; i<checkbox.length; i++){
+                console.log(checkbox[i].value)
+            }
+
+            let checks2 = document.querySelectorAll('.res')
+            checks2[0].checked = true
+
+            for(let i = 0; i<checks2.length; i++){
+                console.log(checks2[i].checked)
+            }
+
+            const select = document.querySelector('#select')
+            console.log(select.value)
+            
+            
+            const option = document.querySelector('#select option:checked')
+            console.log(option.innerText)
+
+            const textarea = document.getElementById('textarea')
+            console.log(textarea.value)
+
+            // textarea.value = '바뀐값<br>다음줄\n진짜 다음줄'
+
+            //view 아이디에 textContent로 값 넣어주기
+            //태그는 안되지만 \n은 적용됨
+            document.querySelector('#view').innerText = textarea.value
+           
+            let html = textarea.value.replace(/\n/g,'<br>')
+            document.querySelector('#view').innerHTML=html
+            
+            //html 코드 자체를 출력하는 법
+            // const textarea1 = document.querySelector('#view')
+            // textarea1.innerText = textarea.outerHTML
+
+            const select2 = document.querySelector('#select2')
+            select2.value ='c'
+
+            
+        },1000*3)
+
+    </script>
+</body>
+</html>

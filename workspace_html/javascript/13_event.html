@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #game{
+            position: absolute;
+            top: 300px;
+            left: 10px;
+           
+        }
+        body{
+            height: 300vh;
+        }
+        #top{
+            position: fixed;
+            right: 10px;
+            bottom: 10px;
+        }
+    </style>
+    <script src=".\asset\js\13_event.js"></script>
+    <!-- <script> -> js파일을 따로 빼둬서 그쪽 파일에 js 부분은 옮겨둠
+        let btn1 = document.querySelector('#btn1')
+        console.log(1, btn1)
+
+        function init(){
+            let btn1 = document.querySelector('#btn1')
+            console.log(2, btn1)
+        }
+
+        //바디 태그 스크립트에서 불러오는 방법2
+        //onload="javascript:init();" 바디 태그에서 불러오는 방법
+        //이건 스크립트 태그에서 불러오는 방법
+        // window.onload = init;
+
+        //바디 태그 스크립트에서 불러오는 방법3(가장 많이 쓰임)
+        window.addEventListener('load',init)
+    </script> -->
+
+<!-- //바디 태그 스크립트에서 불러오는 방법1 -->
+<!-- init();이 함수는 자바스크립트 문법이라고 바디 태그에 알리는 것 -->
+<!-- <body onload="javascript:init();">-->
+</head>
+<body>
+    <div>
+        <button type="button" id="btn1">버튼1</button><br>
+        <button type="button" id="btn2">버튼2</button><br>
+        <button type="button" id="btn3" onclick="javascript:btn3click();alert(1);">버튼3</button><br>
+        <button type="button" id="btn4">버튼4</button><br>
+    </div>
+    <div>
+        아이디: <input type="text" id="id"><br>
+        비밀번호: <input type="password" id="pw"><br>
+        <br>
+        <input type="button" id="login" value="로그인">
+    </div>
+
+    <img id="game" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFi9o0cT29ouw0B22YO_r77PUZZEGRvjJeLQ&s">
+
+    <button type="button" id="top">맨 위로</button>
+    <div id="area" style="width: 200px;height: 100px;border: 1px solid red;"></div>
+    
+    <div id="log"></div>
+
+
+</body>
+</html>

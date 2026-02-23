@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        //한줄 주석
+        /* 여러줄
+        주석
+        범위 주석*/
+        console.log("hello world");
+        //변수 선언 방법1
+        var a= 10; //var = 변수
+        console.log("a : "+a);
+
+        var b = "글씨";
+        console.log("b : "+b);
+
+        a = "글씨2"
+        console.log("a : "+a);
+
+        //변수 선언 방법2
+        c = 20;
+        console.log("c : "+c);
+
+        //변수 선언 방법3(주로 많이 씀)
+        let d = 30;
+        console.log('d : '+d);
+
+        //변수 선언 방법4(주로 많이 씀)
+        const e= 40;
+        console.log('e : '+e);
+
+        //var는 같은 변수명으로 재선언 가능
+        var a = 20;
+        console.log('a : '+a);
+        //같은 변수명으로 재선언 불가
+        // let d= 40; -> 안됨
+        // const e = 40; -> 안됨
+        //final 개념(선언 한걸 그대로 쓰겠다!)
+        d = 100;
+        console.log('d : '+d);
+
+        // e = 200;
+        // console.log('e : '+e);
+
+        //const는 선언 할 때 값을 무조건 줘야 함
+        // const f;
+
+        //js 문법책에는
+        //ECMA SCRIPT6
+
+        let a1 = "문자";
+        a2 = 3
+        console.log(typeof a1)
+        console.log(typeof a2)
+
+        let b1 = 1.5;
+        let b2 = "1.5";
+        console.log(b1 == b2)//값 비교
+        console.log(b1 === b2)//값+타입까지 비교
+
+        console.log(a1 * 3);//nan = nat a number
+        console.log(b2 +2);//놀랍게도 연산함 그러나 쓸일은 없음
+        console.log(b2 - 2);//위와 같음
+        //String a = "123";
+        //int b = integer.parseint(a);//123
+        b2 = 1.5;
+        console.log(parseInt(b2)+3);//위 계산식은 오류가 났어야 맞는 코드 이므로 현재 코드가 맞음
+        console.log(Number(b2)-2);
+
+        let c1 = "이것";
+        console.log(c1*2);//nan
+        console.log(isNaN(c1*2));//true출력 숫자가 아니라는 뜻
+
+        console.log(5/0);
+        console.log(isFinite(5/0));//유한대냐라는 것
+        
+        // alert('아무거나');//확인 밖에 없음
+        // let h = confirm('할꺼야?');//확인/취소 키 있음
+        // console.log('confirm h : '+h);
+        // let i = prompt("비번입력");//입력 받을 수 있음
+        // console.log('prompt : '+i);
+        // console.log("입력한 글자는 "+i+"입니다")//prompt에서 입력 받은 값 출력됨 i에
+        // console.log(`입력한 글자는 ${i} 입니다`)
+        
+        console.error("빨강")
+
+        // int a, b, c;
+        let j = "맘대로",
+                k = 10,
+                l;
+        console.log(j,'\n', k)
+
+        
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

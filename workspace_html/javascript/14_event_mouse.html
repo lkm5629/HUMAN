@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./asset/js/14_event_mouse.js"></script>
+    <style>
+        body{
+            height: 200vh;
+            
+        }
+        #area {
+            margin-top: 50px;
+        }
+        /* cursor에 줘야 커서가 가르키는 부분으로 사진이 따라감 
+        body에 주면 그냥 사진 자체의 위치만 달라짐*/
+        #cursor{
+            position: absolute;
+            
+        }
+        #drag{
+            border: 1px solid red;
+            height: 100px;
+            width: 100px;
+
+            position: absolute;
+            
+        }
+    </style>
+</head>
+<body>
+    <div id="area" style="width: 200px;height: 100px;border: 1px solid red;">
+        굉장히 중요해서 컨+c로 퍼가고 싶은 글씨?
+    </div>
+
+    <div id="drag">
+        drag me
+    </div>
+
+    <div id="log">
+        
+    </div>
+    <img id="cursor" src="data:image/jpeg;base64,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" style="width: 150px; height: 150px;">
+</body>
+</html>

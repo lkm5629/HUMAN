@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        //함수
+        //function 키워드로 함수 선언
+        //전달인자에는 타입을 적지 않음
+        function plus(x,y){
+            console.log('x',x)
+            console.log('y',y)
+
+            const z= x+y;
+            return z;
+        }
+        const z = plus(2,3)
+        console.log('z', z)
+
+        const z2 = plus(2,plus(2,3))
+        console.log('z2',z2)
+
+        console.log('----------------')
+        //전달인지를 안 줘도 에러 없음
+        //값은 undifined
+        let a = plus();
+        console.log('a',a)
+        console.log('-------------------')
+        a = plus(4)
+        console.log('a',a)
+        console.log('---------------------')
+        a = plus(10,20,30,40)
+        console.log('a', a)
+
+        function plus2(x,y){
+            if(x == undefined){
+                x = 0
+            }
+            // return x+y;
+            if(!x){//참일때만 동작(x가  거짓이면 if문은 참이 됨)
+            console.log('x가 거짓',x)//x가 거짓 일 때만 동작
+            x = 0
+        }
+        if(!y) y = 0
+
+        return x+y;
+        }
+        // console.log(plus2())
+        console.log(plus2(2,3))
+        
+        //전달인자가 없을 때의 기본 값
+        //만약 있으면 그 값 사용
+        function plus3(x=0,y=0){
+            console.log('x',x)
+            console.log('y',y)
+            return x+y;
+
+        }
+        console.log(plus3(2))
+        
+        let c = [1,2,3]
+        function fn_arr(b){
+            console.log(typeof b)
+        }
+        fn_arr(c)
+
+        console.log(1,2,3,4,5)
+        //spread 연산자
+        //전달인자의 경우 모든 전달인자를 배열로 관리
+        function log(...obj){
+            console.log(typeof obj)
+            console.log(obj[0])
+        }
+        log(1,2,3,4,5)
+        log(...c) //log(c[0], c[1], c[2])와 같음
+
+        function print(){
+            console.log('프린트 실행')
+        }
+        //함수도 상단으로 호이스팅 됨
+        //같은 함수명의 함수는 덮어쓰기 됨
+        print()
+        function print(){
+            console.log('두번째 프린트 실행')
+        }
+        print()
+        print()
+        
+
+        let p = print;
+        console.log(typeof print)
+        console.log(typeof p)
+        p()
+
+        let l = console.log
+        // 1(1,2,3)
+
+        // 오버로딩
+        //지원안함
+        function over(){
+        }
+        function over(x){
+        }
+
+        //익명함수
+        //변수가 없어서 no_name 이란 변수에 익명 함수를 담음
+        let no_name = function (){
+            console.log('익명함수')
+        }
+        no_name()
+
+        function test(a){
+            a()
+        }
+        test(no_name)
+        test(function (){
+            console.log('익명함수')
+        })
+
+        test(function (){
+            console.log('익명함수2')
+        })
+
+        function test2(cb){
+            console.log(typeof cb)
+            if(typeof cb == 'function'){
+                cb()
+
+            }else{
+                console.log('함수가 아닙니다.')
+            }
+        }
+        test2(function(){})//전달인자로 함수도 가능!
+        test2(3)
+
+        //setyimeout(함수, 시간ms)
+        //지연 시간 뒤에 콜백함수를 실행 중
+        setTimeout(
+            function (){
+            console.log('익명함수3')
+        }, 3000)
+
+        let idx = setTimeout(
+            function (){
+            console.log('익명함수4')
+        }, 1000 * 10
+        )
+        console.log('idx',idx)
+
+        clearTimeout(idx)//setTimeout 취소
+
+        //setTimeout에서
+        //callback 함수에 전달인자 주는 방법
+        let yy = 10
+        setTimeout(
+            function(x,y){
+                console.log(x,y)
+            }, 
+            1000,
+            'a', yy
+        )
+
+        let idx2 = setInterval(function(){
+            console.log('setInterval 실행')
+        },1000*10)
+        // clearInterval(idx2)//setInterval 끄기
+
+        setTimeout(function(){
+            clearInterval(idx2)//setInterval 끄기
+        },1000 * 5)
+
+        function fn(){
+            console.log('fn실행')
+            return 1
+        }
+        let fn2 = fn;
+        let fn3 = fn();//fn실행 문 출력 후 fn3변수에는 1이 담김(리턴)
+
+        let str = 'consol.log(123)'
+        eval(str)
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

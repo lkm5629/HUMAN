@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>todo</title>
+    <script>
+        //할일 관리 시스템 만들기
+        //1. 일단 바디부분에서(html) input 생성해주기(입력을 위한 창)
+        //1-1. 태그 넣어주기
+        //2. script 태그에서 input 불러오기
+
+        //브라우저에서 load 이벤트가 발생하면 불러오는 이벤트 작성
+        window.addEventListener('load', function () {
+            //미리 태그 불러오기
+            let wrap = document.querySelector('#wrap')
+            let text = document.querySelector('#text')
+            let add_btn = document.querySelector('.add_btn')
+            let del_btn = document.querySelector('.del_btn')
+            //문서에서 버튼을 클릭하면(추가) click 이벤트 불러오게 이벤트 작성
+            add_btn.addEventListener('click', function () {
+                //input 창에 할일을 입력하고 추가 버튼을 클릭하면 
+                //아래에 새로운 div가 생겨야 함
+                let new_div = document.createElement('div')
+                new_div.classList.add('new_div')
+                //바디 div안에 append 해주기
+                wrap.append(new_div)
+
+                //(새로 생성된)div 태그 안에 input 넣어주기
+                let new_box = document.createElement('input')
+                //체크박스 클래스 지정(삭제 시 필요)
+                new_box.classList.add('new_box')
+                //input의 속성은 checkbox 지정
+                new_box.setAttribute('type', 'checkbox')
+
+                //체크박스 옆에 내가 적은 내용 표시하기 위한 span 태그 생성
+                let text_span = document.createElement('span')
+                //새로 만들어진 체크 박스 내용은 text(인풋)의 내용임
+                text_span.innerText = " " + text.value + " "
+                //새로 만들어진 div태그에 체크 박스 넣어주기
+                new_div.append(new_box)
+                //체크박스 인풋 옆에 span 태그가 형제로써 있어야 함
+                new_div.append(text_span)
+
+                //추가 후 입력 한 값 지우기(인풋 창에서)
+                text.value = ''
+
+                //전체 선택 버튼 누른 상태 추가 누르면 전체 선택 체크박스만 체크 풀림
+                //단, 전체 선택까지 전부 풀려면 트리거란 함수 사용 해야 함
+                if (all_box.checked) {
+                    all_box.checked = false
+                }
+
+            })
+            //지역 변수라 한번 더 선언(덮어쓰기)
+            del_btn = document.querySelector('.del_btn')
+            //삭제 버튼을 누르면 선택 삭제 구현하기
+            del_btn.addEventListener('click', function () {
+                //삭제 버튼 위에 쓰면 load시 바로 적용이므로 삭제 버튼 눌렀을 때만 불러오도록
+                //(아직 실체가 없는 체크 박스이기 때문에)
+                new_box = document.querySelectorAll('.new_box')
+                //체크 박스 checked 상태이면 새로 만든 div remove() 해주기!
+                //span까지 같이 있으므로 div자체를 지워줘야 함
+                //~이면 -> 조건문 사용 할 것
+
+                //querySelectorAll이므로 반복문 사용해줌(몇 개일지 모르니 .length)
+                for (let i = 0; i < new_box.length; i++) {
+                    if (new_box[i].checked) {
+                        //new_div를 직접 지울 수 없으니 .parentNode로 지워줌
+                        //new_box[i] 배열로 불러왔기 때문에 사용 가능
+                        new_box[i].parentNode.remove()
+                    }
+                }
+                //전체 선택 버튼 누른 상태 삭제 누르면 전체 선택 체크박스만 체크 풀림
+                if (all_box.checked) {
+                    all_box.checked = false
+                }
+            })
+            //전체 선택 체크박스
+            let all_box = document.querySelector('.all_box')
+            //전체 선택 체크박스 클릭하면
+            all_box.addEventListener('click', function () {
+                new_box = document.querySelectorAll('.new_box')
+                //new_box(생성 된 체크박스) 전체 checked 상태 됨
+                for (i = 0; i < new_box.length; i++) {
+                    new_box[i].checked = all_box.checked
+                }
+
+            })
+
+        })
+    </script>
+</head>
+
+<body>
+    <div>
+        <h3>TODO, 오늘의 할 일</h3>
+    </div>
+    <div id="wrap">
+        <input type="text" id="text">
+        <input type="button" class="add_btn" value="추가">
+        <input type="button" class="del_btn" value="삭제">
+        <br>
+        <input type="checkbox" class="all_box" value="삭제">전체선택
+        <br><br>
+    </div>
+</body>
+
+</html>

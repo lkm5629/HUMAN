@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script>
+        // let $= 20
+
+        //jQuery변수
+        //1. $
+        //2. jQuery//1,2 같은 것임 대체 가능
+
+        //다 같은 방식! 형태만 다른 것
+        // window.addEventListener('load',function(){
+        //     console.log('hello')
+        // })
+        // window.onload = function(){
+        //     console.log('hello')
+        // }
+        // $(function(){
+        //     console.log('hello')
+        // })
+        // $(()=>{
+        //     console.log('hello')
+        // })
+
+        // $(()=>{
+        //     init()
+        // })
+        // $(document).ready(function(){
+        //     console.log('hello')
+        // })
+
+        $(() => {
+            init()
+            bind()
+        })
+        $()
+        function init() {
+            //여기서 #과 . 안 쓴 이유 태그라서(h1자체)
+            const list_h1 = $('h1') //이렇게만 써줘도 queryselectAll이 됨
+            console.log(list_h1)//jQuery 배열 객체
+            console.log(list_h1[0])
+
+            console.log($('#human'))//이런 태그가 없는 경우 출력 결과 0개 짜리 배열
+            //text(): innerText에 해당됨
+            $('h1').text('싹다 변경')//h1의 텍스트가 변경 됨 바로
+            $('h1').text('<싹다>변경</싹다>')
+
+            //html(): innerHTML 해당
+            // $('h1').html('<a href="#">a태그</a>')
+            $('h1').html('<a href="javascript:void(0)">a태그</a>')
+
+            const parent = $('#parent')
+            console.log(parent)
+            //클래스 추가
+            $('#parent').addClass('c1 c2')
+
+            //클래스 제거
+            $('#parent').removeClass('c1')
+
+            //클래스 toggle: 없으면 추가 있으면 제거
+            $('#parent').toggleClass('c2')
+
+            //클래스 포함 여부
+            console.log($('#parent').hasClass('c2'))
+
+            //attr(): 전달인자가 하나면 읽기
+            console.log($('#parent').attr('id'))
+
+            //전달인자가 두개면 속성 변경
+            //setAttribute
+            $('#parent').attr('data-human', '최고에요')
+            $('#parent').attr('data-human', '덮어쓰기')
+
+            //data-속성명에서 속성명으로 접근 가능
+            console.log($('#parent').data('human'))
+
+            //개발자 도구에서 안 보이는 값 관리할 때 사용 가능함
+            $('#parent').data('강사님', '질문이요')
+            console.log($('#parent').data('강사님'))
+
+            //removeAttr(): 속성을 지운다
+            $('#parent').removeAttr('data-human')
+
+            //createElement
+            const child2 = $('<div class="child2"자식2</div>')
+            console.log(child2) //배열
+            console.log(child2[0]) //DOM
+
+            //배열로 안 줘도 알아서 잘 생김
+            //append는 두번 쓰면 안됨, 위에 creat..는 되었지만
+            // $('#parent').append(child2)
+            $('#parent').append(child2[0])
+
+            $('#parent').prepend('<div class="child0"자식0</div>')
+
+            $('#parent').after('<div>부모2</div>')
+            $('#parent').before('<div>부모0</div>')
+
+            //내용 비우기
+            // $('#parent')[0].innerHTML = ''
+            $('#parent').html('')//위와 같음
+            $('#parent').empty()//위와 같음
+
+            // $('#parent').remove()
+
+            $('#id').css('backgroundColor', 'yellow')
+            console.log($('#id').css('backgroundColor'))
+
+            //내가 주지도 않은 css 값을 읽을 수 있음
+            console.log($('#id').css('fontSize'))
+            console.log($('#id').css('width'))
+
+            //너비 읽기
+            console.log($('#id').width())
+            console.log($('#id').width(300))
+
+            // console.log($('#id').width('50%'))
+        }
+        function bind() {
+            // $('#btn1').click(function(){})
+            $('#btn1').on('click', function (event) {
+                console.log(this === event.currentTarget)
+                console.log($('#id').val())
+                //값 바꾸기
+                $('#id').val('바꾸기')//div 창에 바뀜
+
+                $('.chk').prop('checked', true)
+                //이것 하나만 가진 제이쿼리가 됨
+                console.log($($('.chk')[0]).prop('checked'))
+                $($('.chk')[0]).prop('checked', false)
+
+
+            })
+            $('.btn').on('click', function (event) {
+                console.log('버튼?')
+                console.log(event.target)//이벤트 버튼 각각 출력
+                console.log(event.currentTarget)//이벤트 버튼 각각 출력
+                console.log(this)//이벤트 버튼 3번 출력
+
+            })
+            //개발자 도구 > 이벤트 리스너 구경
+            // $('.btn').on('click',function(event){
+            //     console.log('버튼!')
+            // })
+            //앞에 있는 클릭 버튼이 무시 됨
+            $('.btn').off('click').on('click', function (event) {
+                console.log('버튼!')
+            })
+            $('.btn').on('click.ajax', function (event) {
+                console.log('아작스')
+            })
+            // $('.btn').on('click')
+            //이벤트 명.식별자 로
+            $('.btn').off('click.ajax')
+
+            //patentNode와 같음: 부모로 올라가는 방법
+            console.log($('.child22').parent())
+
+            //querySelector('#parent2').queryselector...
+            console.log($('.child22').parent().find('.child22'))
+            console.log($('#parent2').find('.child22'))
+
+            $('.child22').on('click', function () {
+                console.log('자식22')
+            })
+            $('#parent2').on('click', function () {
+                console.log('부모2')
+
+                // $(this).find('.child22').hide()//displat: none 임
+                // $(this).find('.child22').show()
+                // $(this).find('.child22').fadeToggle()
+                // $(this).find('.child22').slideToggle()
+                $(this).find('.child22').animate({
+                    width: '100px',
+                    height: '+=10px'
+                })
+            })
+
+
+        }
+
+    </script>
+</head>
+
+<body>
+    <h1>첫번째</h1>
+    <h1>두번째</h1>
+    <h1>세번째</h1>
+
+    <div id="parent">
+        부모
+        <div class="child">자식</div>
+    </div>
+    <input type="text" id="id">
+    <input type="button" id="btn1" value="버튼1"><br>
+    <input type="checkbox" class="chk" value="1">체크1
+    <input type="checkbox" class="chk" value="1">체크2
+
+    <hr>
+    <input type="button" class="btn" value="버튼2">
+    <input type="button" class="btn" value="버튼3">
+    <input type="button" class="btn" value="버튼4">
+
+    <div id="parent2">
+        부모2
+        <div class="child22" style="border:1px solid red; height: 100px; height: 100px; background: yellow;">자식22</div>
+    </div>
+</body>
+
+</html>
